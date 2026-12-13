@@ -206,9 +206,9 @@ export default function SurveyRunnerPage() {
       {/* Participant Queue Strip */}
       <div className="rounded-2xl border border-zinc-200 bg-white p-4">
         <p className="mb-3 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
-          Participants Queue (Click any ID to jump)
+          Participants Queue (Tap any ID to jump)
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 sm:flex-wrap">
           {survey.participants.map((p) => {
             const isActive = p.id === activeParticipantId;
             const isDone = p.status === "completed";
@@ -216,7 +216,7 @@ export default function SurveyRunnerPage() {
               <button
                 key={p.id}
                 onClick={() => setActiveParticipantId(p.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
                   isActive
                     ? "bg-[#0A0A0A] text-white"
                     : isDone
@@ -320,7 +320,7 @@ export default function SurveyRunnerPage() {
                     </div>
 
                     {hasOptions ? (
-                      <div className="flex flex-wrap gap-2 pt-1">
+                      <div className="grid grid-cols-1 gap-2 pt-1 sm:flex sm:flex-wrap">
                         {q.options!.map((opt) => {
                           const selected = currentAnswer === opt;
                           return (
@@ -328,7 +328,7 @@ export default function SurveyRunnerPage() {
                               key={opt}
                               type="button"
                               onClick={() => handleSelectAnswer(q.id, opt)}
-                              className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+                              className={`min-h-[44px] w-full rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors sm:w-auto sm:rounded-full sm:py-2 sm:text-center sm:text-xs ${
                                 selected
                                   ? "border-zinc-950 bg-[#0A0A0A] text-white"
                                   : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-950"
@@ -360,7 +360,7 @@ export default function SurveyRunnerPage() {
                 type="button"
                 onClick={handleSaveAndNext}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400 sm:w-auto"
               >
                 {saving ? (
                   <>

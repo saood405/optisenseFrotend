@@ -183,7 +183,7 @@ export default function NewSurveyPage() {
 
         {/* Step 2: Runtime GPS */}
         <div className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-6">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-xs font-bold text-white">
                 2
@@ -195,7 +195,7 @@ export default function NewSurveyPage() {
               type="button"
               onClick={captureGps}
               disabled={gpsLoading}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400 sm:w-auto"
             >
               {gpsLoading ? (
                 <>
@@ -306,16 +306,34 @@ export default function NewSurveyPage() {
                     </button>
 
                     {isSelected && (
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-between gap-3 border-t border-zinc-200/70 pt-3 sm:border-t-0 sm:pt-0">
                         <label className="text-xs font-medium text-zinc-600">Participants:</label>
-                        <input
-                          type="number"
-                          min={1}
-                          max={5000}
-                          value={count}
-                          onChange={(e) => updateCount(ag.id, Number(e.target.value))}
-                          className="w-24 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-center text-sm font-semibold outline-none focus:border-zinc-950"
-                        />
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => updateCount(ag.id, count - 1)}
+                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-base font-semibold text-zinc-800 hover:border-zinc-950"
+                            aria-label="Decrease participants"
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            min={1}
+                            max={5000}
+                            value={count}
+                            onChange={(e) => updateCount(ag.id, Number(e.target.value))}
+                            className="h-10 w-16 rounded-lg border border-zinc-300 bg-white px-2 text-center text-sm font-semibold outline-none focus:border-zinc-950"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateCount(ag.id, count + 1)}
+                            className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-white text-base font-semibold text-zinc-800 hover:border-zinc-950"
+                            aria-label="Increase participants"
+                          >
+                            +
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>

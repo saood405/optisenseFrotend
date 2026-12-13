@@ -292,10 +292,10 @@ export default function QuestionsBuilderPage() {
       )}
 
       {/* Age Group Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
         <button
           onClick={() => setSelectedAgeGroupId("all")}
-          className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+          className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
             selectedAgeGroupId === "all"
               ? "bg-[#0A0A0A] text-white"
               : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"
@@ -307,7 +307,7 @@ export default function QuestionsBuilderPage() {
           <button
             key={ag.id}
             onClick={() => setSelectedAgeGroupId(ag.id)}
-            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               selectedAgeGroupId === ag.id
                 ? "bg-[#0A0A0A] text-white"
                 : "border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400"

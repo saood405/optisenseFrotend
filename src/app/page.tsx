@@ -12,7 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { api } from "@/lib/api";
+import { API_BASE_URL, api } from "@/lib/api";
 import type { DashboardStats, SurveySummary } from "@/lib/types";
 
 export default function DashboardPage() {
@@ -66,8 +66,8 @@ export default function DashboardPage() {
 
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          {error} — Make sure the FastAPI backend is running on{" "}
-          <code className="font-mono font-semibold">http://localhost:8000</code>.
+          {error} — Make sure the FastAPI backend is reachable at{" "}
+          <code className="font-mono font-semibold">{API_BASE_URL}</code>.
         </div>
       )}
 
